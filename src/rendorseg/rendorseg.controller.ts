@@ -47,6 +47,10 @@ export class RendorsegController {
 
   @Get('active')
   async findActive() {
-    return await this.rendorsegService.findActive();
+    try {
+      return await this.rendorsegService.findActive();
+    } catch {
+      throw new NotFoundException('Nincs aktív autó a rendszerben.');
+    }
   }
 }
