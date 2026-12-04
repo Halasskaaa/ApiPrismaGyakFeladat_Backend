@@ -7,22 +7,22 @@ import { PrismaService } from '../prisma/prisma.service.js';
 export class RendorsegService {
   constructor(private readonly db: PrismaService) {}
   create(createRendorsegDto: CreateRendorsegDto) {
-    return this.db.rendorseg.create({ data: createRendorsegDto });
+    return this.db.speedingTicket.create({ data: createRendorsegDto });
   }
 
   findAll() {
-    return this.db.rendorseg.findMany();
+    return this.db.speedingTicket.findMany();
   }
 
   findOne(id: number) {
-    return this.db.rendorseg.findUnique({ where: { id } });
+    return this.db.speedingTicket.findUnique({ where: { id } });
   }
 
   update(id: number, updateRendorsegDto: UpdateRendorsegDto) {
-    return this.db.rendorseg.update({ where: { id }, data: updateRendorsegDto });
+    return this.db.speedingTicket.update({ where: { id }, data: updateRendorsegDto });
   }
 
   remove(id: number) {
-    return this.db.rendorseg.delete({ where: { id } });
+    return this.db.speedingTicket.delete({ where: { id } });
   }
 }
