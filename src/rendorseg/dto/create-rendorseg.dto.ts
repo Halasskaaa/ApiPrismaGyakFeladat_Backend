@@ -13,6 +13,5 @@ export class CreateRendorsegDto {
     @Min(0)
     fine: number;
 
-    @IsBoolean()
     active?: boolean;
 }
