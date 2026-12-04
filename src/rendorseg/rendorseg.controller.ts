@@ -1,4 +1,4 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
+import { Controller, Get, Post, Body, Patch, Param, Delete, NotFoundException } from '@nestjs/common';
 import { RendorsegService } from './rendorseg.service.js';
 import { CreateRendorsegDto } from './dto/create-rendorseg.dto.js';
 import { UpdateRendorsegDto } from './dto/update-rendorseg.dto.js';
@@ -23,8 +23,12 @@ export class RendorsegController {
   }
 
   @Patch(':id')
-  update(@Param('id') id: string, @Body() updateRendorsegDto: UpdateRendorsegDto) {
-    return this.rendorsegService.update(+id, updateRendorsegDto);
+  async update(@Param('id') id: string, @Body() updateRendorsegDto: UpdateRendorsegDto) {
+    try {
+      return await this.rendorsegService.update(+id, updateRendorsegDto);
+    } catch {
+      throw new NotFoundException('Nincs ilyen autó a rendszerben.');
+    }
   }
 
   @Delete(':id')
