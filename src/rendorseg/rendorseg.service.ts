@@ -15,7 +15,7 @@ export class RendorsegService {
   }
 
   findOne(id: number) {
-    return this.db.speedingTicket.findUnique({ where: { id } });
+    return this.db.speedingTicket.findUniqueOrThrow({ where: { id } });
   }
 
   update(id: number, updateRendorsegDto: UpdateRendorsegDto) {

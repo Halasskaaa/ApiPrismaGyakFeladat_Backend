@@ -18,8 +18,13 @@ export class RendorsegController {
   }
 
   @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.rendorsegService.findOne(+id);
+  async findOne(@Param('id') id: string) {
+    try {
+      return this.rendorsegService.findOne(+id);
+    } catch {
+      throw new NotFoundException('Nincs ilyen autó a rendszerben.');
+    }
+    
   }
 
   @Patch(':id')
@@ -32,12 +37,16 @@ export class RendorsegController {
   }
 
   @Delete(':id')
-  remove(@Param('id') id: string) {
-    return this.rendorsegService.remove(+id);
+  async remove(@Param('id') id: string) {
+    try {
+      return await this.rendorsegService.remove(+id);
+    } catch {
+      throw new NotFoundException('Nincs ilyen autó a rendszerben.');
+    }
   }
 
   @Get('active')
-  findActive() {
-    return this.rendorsegService.findActive();
+  async findActive() {
+    return await this.rendorsegService.findActive();
   }
 }
