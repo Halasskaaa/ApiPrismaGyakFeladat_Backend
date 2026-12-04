@@ -25,4 +25,8 @@ export class RendorsegService {
   remove(id: number) {
     return this.db.speedingTicket.delete({ where: { id } });
   }
+
+  findActive() {
+    return this.db.speedingTicket.findMany({ where: { active: true } });
+  }
 }

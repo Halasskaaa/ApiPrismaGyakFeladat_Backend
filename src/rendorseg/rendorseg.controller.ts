@@ -35,4 +35,9 @@ export class RendorsegController {
   remove(@Param('id') id: string) {
     return this.rendorsegService.remove(+id);
   }
+
+  @Get('active')
+  findActive() {
+    return this.rendorsegService.findActive();
+  }
 }
